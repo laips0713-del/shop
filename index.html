@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>衝動消費自我檢測 | 珊珊談投資理財</title>
+<meta name="description" content="10道題，找出你的衝動消費指數，了解自己的花錢心理。">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap');
+
+  :root {
+    --bg: #f7f1e6;
+    --bg-soft: #f0e6d4;
+    --card: #fffaf1;
+    --line: rgba(94,62,28,0.14);
+    --text: #3d2c1b;
+    --text-dim: #7a6651;
+    --text-faint: #a3927c;
+    --purple: #c3631f;
+    --purple-deep: #a4501a;
+    --teal: #4a7a5c;
+    --coral: #c0492f;
+    --amber: #b9842a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans TC', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 460px;
+    padding: 0 24px 80px;
+  }
+
+  /* Ambient background glow */
+  .glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    padding: 56px 0 36px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--purple-deep);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--purple-deep);
+  }
+
+  .hero p {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.8;
+    max-width: 340px;
+    margin: 0 auto 28px;
+  }
+
+  .start-btn {
+    background: var(--purple);
+    color: #fff8ee;
+    border: none;
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 14px 36px;
+    border-radius: 100px;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+  .start-btn:active { transform: scale(0.97); }
+  .start-btn:hover { background: var(--purple-deep); }
+
+  .meta-row {
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 22px;
+    font-size: 11px;
+    color: var(--text-faint);
+  }
+  .meta-row span { display: flex; align-items: center; gap: 5px; }
+  .meta-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--text-faint); }
+
+  /* ===== QUIZ SCREEN ===== */
+  #quiz-screen { display: none; position: relative; z-index: 1; }
+
+  .progress-track {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    padding: 18px 0 14px;
+    z-index: 5;
+  }
+
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+
+  .progress-label {
+    font-size: 12px;
+    color: var(--text-faint);
+    letter-spacing: 0.04em;
+  }
+
+  .progress-count {
+    font-size: 13px;
+    color: var(--purple-deep);
+    font-weight: 500;
+  }
+
+  .progress-bar-bg {
+    width: 100%;
+    height: 3px;
+    background: var(--line);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--purple), var(--teal));
+    border-radius: 2px;
+    transition: width 0.4s cubic-bezier(0.65,0,0.35,1);
+    width: 0%;
+  }
+
+  .q-card {
+    padding: 36px 0 8px;
+  }
+
+  .q-number {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    color: var(--purple-deep);
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+
+  .q-text {
+    font-size: 19px;
+    line-height: 1.6;
+    font-weight: 500;
+    margin-bottom: 28px;
+    letter-spacing: -0.005em;
+  }
+
+  .opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .opt-btn {
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 14.5px;
+    text-align: left;
+    padding: 16px 18px;
+    border-radius: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .opt-btn:hover { border-color: rgba(138,127,240,0.4); }
+  .opt-btn:active { transform: scale(0.99); }
+
+  .opt-btn .check {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--text-faint);
+    flex-shrink: 0;
+    margin-left: 12px;
+    position: relative;
+  }
+
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 32px;
+  }
+
+  .back-link {
+    font-size: 13px;
+    color: var(--text-faint);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px 0;
+  }
+  .back-link:hover { color: var(--text-dim); }
+  .back-link:disabled { opacity: 0; pointer-events: none; }
+
+  /* ===== RESULT SCREEN ===== */
+  #result-screen { display: none; position: relative; z-index: 1; }
+
+  .result-top {
+    text-align: center;
+    padding: 48px 0 8px;
+  }
+
+  .ring-wrap {
+    position: relative;
+    width: 188px;
+    height: 188px;
+    margin: 0 auto 24px;
+  }
+
+  .ring-wrap svg { transform: rotate(-90deg); }
+
+  .ring-bg { fill: none; stroke: var(--line); stroke-width: 10; }
+  .ring-fill {
+    fill: none;
+    stroke: var(--purple);
+    stroke-width: 10;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s cubic-bezier(0.65,0,0.35,1), stroke 0.4s ease;
+  }
+
+  .ring-center {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ring-score {
+    font-family: 'Fraunces', serif;
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .ring-score-sub {
+    font-size: 11px;
+    color: var(--text-faint);
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+
+  .tier-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 18px;
+  }
+
+  .result-headline {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 14px;
+    padding: 0 8px;
+  }
+
+  .result-body {
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 1.85;
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 20px;
+    margin: 20px 0;
+  }
+
+  .breakdown-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin: 24px 0;
+  }
+
+  .breakdown-card {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 8px;
+    text-align: center;
+  }
+
+  .breakdown-num {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  .breakdown-label {
+    font-size: 10.5px;
+    color: var(--text-faint);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  .action-card {
+    background: linear-gradient(160deg, rgba(195,99,31,0.10), rgba(74,122,92,0.06));
+    border: 1px solid rgba(195,99,31,0.22);
+    border-radius: 16px;
+    padding: 24px 20px;
+    margin: 24px 0;
+    text-align: center;
+  }
+
+  .action-card p.label {
+    font-size: 12px;
+    color: var(--purple-deep);
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .action-card p.main {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .cta-link {
+    display: inline-block;
+    background: var(--purple);
+    color: #fff8ee;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 12px 28px;
+    border-radius: 100px;
+    transition: background 0.2s ease;
+  }
+  .cta-link:hover { background: var(--purple-deep); }
+
+  .retake-btn {
+    display: block;
+    width: 100%;
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--text-dim);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 13px;
+    padding: 14px;
+    border-radius: 100px;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .retake-btn:hover { border-color: rgba(255,255,255,0.2); }
+
+  .footer-brand {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-brand p {
+    font-size: 12px;
+    color: var(--text-faint);
+    line-height: 1.8;
+  }
+
+  .footer-brand .handle {
+    color: var(--purple-deep);
+    font-weight: 500;
+  }
+
+  @media (max-width: 380px) {
+    .hero h1 { font-size: 28px; }
+    .q-text { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow" style="width:320px;height:320px;background:#d98a3d;top:-100px;left:-80px;opacity:0.18;"></div>
+<div class="glow" style="width:280px;height:280px;background:#4a7a5c;bottom:10%;right:-100px;opacity:0.10;"></div>
+
+<div class="wrap">
+
+  <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">衝動消費自我檢測：回答10題了解你的花錢心理傾向</h1>
+
+  <!-- HERO / START -->
+  <div id="hero-screen">
+    <div class="hero">
+      <p class="eyebrow">珊珊談投資理財・自我檢測</p>
+      <h1>你的錢，<br>是<em>自己花的</em><br>還是被設計花的？</h1>
+      <p>10道題，3分鐘，找出你的衝動消費指數——不是要你檢討自己，是讓你看懂自己的花錢心理。</p>
+      <button class="start-btn" id="start-btn">開始測驗</button>
+      <div class="meta-row">
+        <span>10 題</span>
+        <span class="meta-dot"></span>
+        <span>約 3 分鐘</span>
+        <span class="meta-dot"></span>
+        <span>立即看結果</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz-screen">
+    <div class="progress-track">
+      <div class="progress-top">
+        <span class="progress-label" id="progress-label">第 1 題</span>
+        <span class="progress-count" id="progress-count">1 / 10</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <p class="q-number" id="q-number">Question 01</p>
+      <p class="q-text" id="q-text"></p>
+      <div class="opt-list" id="opt-list"></div>
+
+      <div class="nav-row">
+        <button class="back-link" id="back-btn">← 上一題</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result-screen">
+    <div class="result-top">
+      <div class="ring-wrap">
+        <svg width="188" height="188" viewBox="0 0 188 188">
+          <circle class="ring-bg" cx="94" cy="94" r="80"></circle>
+          <circle class="ring-fill" id="ring-fill" cx="94" cy="94" r="80" stroke-dasharray="502.4" stroke-dashoffset="502.4"></circle>
+        </svg>
+        <div class="ring-center">
+          <span class="ring-score" id="ring-score">0</span>
+          <span class="ring-score-sub">衝動消費指數</span>
+        </div>
+      </div>
+
+      <div id="tier-badge-wrap"></div>
+      <p class="result-headline" id="result-headline"></p>
+    </div>
+
+    <div class="result-body" id="result-body"></div>
+
+    <div class="breakdown-row" id="breakdown-row"></div>
+
+    <div class="action-card">
+      <p class="label">下一步</p>
+      <p class="main">如果你也想搞懂「錢都去哪了」，歡迎私訊我，一起看看你的財務全貌——不收費，不推銷。</p>
+      <a class="cta-link" href="https://lin.ee/QD944PE" target="_blank" rel="noopener">私訊珊珊聊聊 →</a>
+    </div>
+
+    <button class="retake-btn" id="retake-btn">重新測一次</button>
+
+    <div class="footer-brand">
+      <p>
+        <span class="handle">@insurance_shan</span><br>
+        珊珊談投資理財・把複雜的財務知識變簡單
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  "看到「限量」「最後幾件」這類字眼，我常常會更想買。",
+  "心情不好或壓力大的時候，購物會讓我感覺好一點。",
+  "看到朋友或網紅買了什麼，我會忍不住也想要。",
+  "我常常買了東西後才想起，其實家裡已經有類似的了。",
+  "打開購物 APP 常常是「隨便逛逛」，結果買了原本沒打算買的東西。",
+  "看到「倒數結束」「今天最後一天」的促銷，我會緊張地立刻下單。",
+  "我買過東西之後，事後覺得後悔或覺得不太需要。",
+  "我很少在下單前問自己「我是不是已經有類似的東西」。",
+  "信用卡帳單來的時候，我常常想不起來某幾筆消費是花在哪裡。",
+  "我沒有「等 24 小時再決定」的習慣，想買就會馬上買。"
+];
+
+const optionSet = [
+  { label: "幾乎不會", value: 0 },
+  { label: "偶爾會", value: 1 },
+  { label: "經常如此", value: 2 },
+  { label: "幾乎每次都是", value: 3 }
+];
+
+const answers = new Array(questions.length).fill(null);
+let currentQ = 0;
+
+const heroScreen = document.getElementById('hero-screen');
+const quizScreen = document.getElementById('quiz-screen');
+const resultScreen = document.getElementById('result-screen');
+
+const qNumber = document.getElementById('q-number');
+const qText = document.getElementById('q-text');
+const optList = document.getElementById('opt-list');
+const progressLabel = document.getElementById('progress-label');
+const progressCount = document.getElementById('progress-count');
+const progressFill = document.getElementById('progress-fill');
+const backBtn = document.getElementById('back-btn');
+
+function renderQuestion() {
+  const qNumPadded = String(currentQ + 1).padStart(2, '0');
+  qNumber.textContent = 'Question ' + qNumPadded;
+  qText.textContent = questions[currentQ];
+  progressLabel.textContent = '第 ' + (currentQ + 1) + ' 題';
+  progressCount.textContent = (currentQ + 1) + ' / ' + questions.length;
+  progressFill.style.width = ((currentQ) / questions.length * 100) + '%';
+  backBtn.disabled = currentQ === 0;
+
+  optList.innerHTML = '';
+  optionSet.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    const isSelected = answers[currentQ] === opt.value;
+    btn.innerHTML = '<span>' + opt.label + '</span><span class="check" style="' +
+      (isSelected ? 'border-color:#8a7ff0;background:#8a7ff0;' : '') + '"></span>';
+    btn.addEventListener('click', () => {
+      answers[currentQ] = opt.value;
+      progressFill.style.width = ((currentQ + 1) / questions.length * 100) + '%';
+      setTimeout(() => {
+        if (currentQ < questions.length - 1) {
+          currentQ++;
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      }, 180);
+    });
+    optList.appendChild(btn);
+  });
+}
+
+backBtn.addEventListener('click', () => {
+  if (currentQ > 0) {
+    currentQ--;
+    renderQuestion();
+  }
+});
+
+document.getElementById('start-btn').addEventListener('click', () => {
+  heroScreen.style.display = 'none';
+  quizScreen.style.display = 'block';
+  currentQ = 0;
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+function showResult() {
+  quizScreen.style.display = 'none';
+  resultScreen.style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  const total = answers.reduce((a, b) => a + b, 0);
+  const maxScore = questions.length * 3;
+  const pct = Math.round((total / maxScore) * 100);
+  const highRiskCount = answers.filter(a => a >= 2).length;
+
+  let tier, color, bg, headline, body;
+
+  if (total <= 7) {
+    tier = '低衝動型';
+    color = '#4a7a5c';
+    bg = 'rgba(74,122,92,0.14)';
+    headline = '你對消費，已經有不錯的覺察力';
+    body = '大部分時候，你能分辨「想要」和「需要」，不容易被促銷話術或情緒牽著走。接下來可以把重心放在更長期的規劃——例如把省下來的錢，做有系統的投資配置，讓時間替你工作，而不只是停在「不亂花錢」這一步。';
+  } else if (total <= 15) {
+    tier = '中度衝動型';
+    color = '#b9842a';
+    bg = 'rgba(185,132,42,0.16)';
+    headline = '你偶爾會被情緒或促銷牽著走';
+    body = '你不是沒有自制力，只是還沒有建立起足夠的緩衝機制。建議養成「等 24 小時」的下單習慣，先把東西放進購物車而不馬上結帳。也可以花一個月時間記錄消費，找出自己最常踩雷的情境，是壓力、社群還是限時促銷。';
+  } else {
+    tier = '高衝動型';
+    color = '#c0492f';
+    bg = 'rgba(192,73,47,0.14)';
+    headline = '你的消費很容易被外在刺激牽動';
+    body = '不是你意志力不夠，是促銷、社群比較、情緒出口這些設計，本來就是為了讓人在當下失去判斷力。建議從「先存後花」開始：每月發薪日就把一筆固定金額自動轉到另一個帳戶，降低臨時消費的可動用資金，從源頭減少衝動的空間。';
+  }
+
+  document.getElementById('tier-badge-wrap').innerHTML =
+    '<span class="tier-badge" style="background:' + bg + ';color:' + color + ';">' + tier + '</span>';
+  document.getElementById('result-headline').textContent = headline;
+  document.getElementById('result-body').textContent = body;
+
+  document.getElementById('breakdown-row').innerHTML =
+    '<div class="breakdown-card"><div class="breakdown-num">' + total + '</div><div class="breakdown-label">總分<br>滿分 30</div></div>' +
+    '<div class="breakdown-card"><div class="breakdown-num">' + highRiskCount + '</div><div class="breakdown-label">高風險<br>題數</div></div>' +
+    '<div class="breakdown-card"><div class="breakdown-num">' + pct + '%</div><div class="breakdown-label">衝動消費<br>指數</div></div>';
+
+  const ringFill = document.getElementById('ring-fill');
+  const circumference = 2 * Math.PI * 80;
+  const offset = circumference - (pct / 100) * circumference;
+  ringFill.style.stroke = color;
+  setTimeout(() => {
+    ringFill.style.strokeDashoffset = offset;
+  }, 100);
+
+  let scoreCount = 0;
+  const scoreEl = document.getElementById('ring-score');
+  const scoreInterval = setInterval(() => {
+    scoreCount += Math.ceil(pct / 24);
+    if (scoreCount >= pct) {
+      scoreCount = pct;
+      clearInterval(scoreInterval);
+    }
+    scoreEl.textContent = scoreCount;
+  }, 30);
+}
+
+document.getElementById('retake-btn').addEventListener('click', () => {
+  answers.fill(null);
+  currentQ = 0;
+  resultScreen.style.display = 'none';
+  heroScreen.style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+
+</body>
+</html>
